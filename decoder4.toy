@@ -1,0 +1,55 @@
+/******************************************************************************
+ *  Description: Hamming decoder
+ *  Input: Sequences of 7 bits, terminated by FFFF
+ *  Output: Corrected 4 message bits, terminated by FFFF
+ ******************************************************************************/
+10: 8AFF   read R[A]
+11: 7601   R[6] <- 0001
+12: 16A6   R[6] <- R[A] + R[6]
+13: D616   if (R[6] > 0) goto 16
+14: 9AFF   write R[A]
+15: 0000   halt
+16: 8BFF   read R[B]
+17: 8CFF   read R[C]
+18: 8DFF   read R[D]
+19: 8EFF   read R[E]
+1A: 8FFF   read R[F]
+1B: 81FF   read R[1]
+1C: 42AB   R[2] <- R[A] ^ R[B]
+1D: 422D   R[2] <- R[2] ^ R[D]
+1E: 422E   R[2] <- R[2] ^ R[E]
+1F: 43AC   R[3] <- R[A] ^ R[C]
+20: 433D   R[3] <- R[3] ^ R[D]
+21: 433F   R[3] <- R[3] ^ R[F]
+22: 44BC   R[4] <- R[B] ^ R[C]
+23: 444D   R[4] <- R[4] ^ R[D]
+24: 4441   R[4] <- R[4] ^ R[1]
+25: 7501   R[5] <- 0001
+26: D229   if (R[2] > 0) goto 29
+27: C031   goto 31
+28: 0000   halt
+29: D32C   if (R[3] > 0) goto 2C
+2A: D439   if (R[4] > 0) goto 39
+2B: C03D   goto 3D
+2C: D42F   if (R[4] > 0) goto 2F
+2D: 4AA5   R[A] <- R[A] ^ R[5]
+2E: C03D   goto 3D
+2F: 4DD5   R[D] <- R[D] ^ R[5]
+30: C03D   goto 3D
+31: D334   if (R[3] > 0) goto 34
+32: D438   if (R[4] > 0) goto 38
+33: C03D   goto 3D
+34: D436   if (R[4] > 0) goto 36
+35: C03D   goto 3D
+36: 4CC5   R[C] <- R[C] ^ R[5]
+37: C03D   goto 3D
+38: C03D   goto 3D
+39: 4BB5   R[B] <- R[B] ^ R[5]
+3A: C03D   goto 3D
+3B: 0000   halt
+3C: 0000   halt
+3D: 9AFF   write R[A]
+3E: 9BFF   write R[B]
+3F: 9CFF   write R[C]
+40: 9DFF   write R[D]
+41: C010   goto 10
